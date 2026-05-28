@@ -335,15 +335,20 @@
       min-height:480px;
       border-radius:var(--radius);
       background:#060a11;
-      overflow:hidden;
+      overflow:visible;
       box-shadow:var(--shadow);
     }
-    #globeViz{position:absolute;inset:0;width:100%;height:100%}
+    #globeViz{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius);overflow:hidden}
     .globe-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
     .floating-stat{
-      position:absolute;left:42px;bottom:42px;
-      min-width:205px;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 28px 70px rgba(10,12,16,.15);
+      position:absolute;right:0;bottom:52px;
+      min-width:200px;padding:20px 22px 20px 20px;
+      border-radius:18px 0 0 18px;background:#fff;
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      border-left:3px solid var(--red);border-right:none;
+      box-shadow:-6px 12px 40px rgba(10,12,16,.20);
       transform:translateY(0);animation:floaty 4.8s ease-in-out infinite;
+      z-index:10;
     }
     .floating-stat b{font-size:44px;color:var(--red);letter-spacing:-.06em}.floating-stat span{display:block;color:#505761;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
     @keyframes floaty{50%{transform:translateY(-12px)}}
@@ -351,17 +356,31 @@
     .product-tabs{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 30px}
     .tab-btn{border:1px solid var(--line);background:#fff;color:#4f5660;border-radius:999px;padding:12px 19px;font-size:13px;font-weight:800;transition:all .3s var(--ease)}
     .tab-btn:hover,.tab-btn.active{color:#fff;background:var(--red);border-color:var(--red);box-shadow:0 18px 34px rgba(226,38,43,.20);transform:translateY(-3px)}
+
+    /* ── Carousel ── */
+    .carousel-outer{overflow:hidden;position:relative;padding:20px 0 32px}
+    .carousel-outer::before,.carousel-outer::after{content:"";position:absolute;top:0;bottom:0;width:110px;z-index:2;pointer-events:none}
+    .carousel-outer::before{left:0;background:linear-gradient(to right,#f7f7f8 10%,transparent)}
+    .carousel-outer::after{right:0;background:linear-gradient(to left,#f7f7f8 10%,transparent)}
+    .carousel-track{display:flex;gap:20px;width:max-content;animation:carouselScroll 42s linear infinite;will-change:transform}
+    .carousel-outer:hover .carousel-track{animation-play-state:paused}
+    @keyframes carouselScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     .products-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+
+    /* ── Product card ── */
     .product-card{
-      min-height:285px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden;box-shadow:0 14px 44px rgba(10,12,16,.04);transition:all .4s var(--ease);display:flex;flex-direction:column;justify-content:space-between;
+      min-height:300px;min-width:280px;max-width:280px;border:1px solid var(--line);background:#fff;border-radius:22px;padding:28px 24px 22px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(10,12,16,.06);transition:all .4s var(--ease);display:flex;flex-direction:column;justify-content:space-between;
     }
-    .product-card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 50% -10%, rgba(226,38,43,.16), transparent 54%);opacity:0;transition:.4s var(--ease)}
-    .product-card:hover{transform:translateY(-12px);box-shadow:0 28px 70px rgba(10,12,16,.10);border-color:rgba(226,38,43,.28)}
+    .products-grid .product-card{min-width:0;max-width:none}
+    .product-card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 50% -10%, rgba(226,38,43,.18), transparent 54%);opacity:0;transition:.4s var(--ease)}
+    .product-card:hover{transform:translateY(-14px);box-shadow:0 32px 80px rgba(10,12,16,.12);border-color:rgba(226,38,43,.32)}
     .product-card:hover::before{opacity:1}
+    .product-emoji{font-size:62px;line-height:1;display:block;filter:drop-shadow(0 5px 12px rgba(0,0,0,.13));transition:transform .4s var(--ease);margin-bottom:4px;position:relative;z-index:2}
+    .product-card:hover .product-emoji{transform:scale(1.16) rotate(-6deg)}
     .product-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(226,38,43,.32);color:var(--red);position:relative;z-index:2;transition:all .4s var(--ease)}
     .product-card:hover .product-icon{background:var(--red);color:#fff;transform:rotate(-8deg) scale(1.07)}
     .product-icon svg{width:33px;height:33px;stroke:currentColor;stroke-width:1.7;fill:none}
-    .product-card h3{font-size:18px;margin:28px 0 10px;letter-spacing:-.03em;position:relative;z-index:2}.product-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;position:relative;z-index:2}.card-arrow{position:relative;z-index:2;color:var(--red);font-weight:900;margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-size:13px}
+    .product-card h3{font-size:18px;margin:16px 0 10px;letter-spacing:-.03em;position:relative;z-index:2}.product-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;position:relative;z-index:2}.card-arrow{position:relative;z-index:2;color:var(--red);font-weight:900;margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-size:13px}
 
     .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .service-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;min-height:220px;position:relative;overflow:hidden;transition:all .35s var(--ease);cursor:pointer}
@@ -376,7 +395,14 @@
     .map-card{min-height:465px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;border:1px solid var(--line)}
     #leafletMap{width:100%;height:100%;min-height:465px}
 
-    .process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px}.process-step{position:relative;padding:28px 22px;border-top:1px dashed #cfd3d8}.process-step::before{content:"";position:absolute;left:22px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid rgba(226,38,43,.45);box-shadow:0 0 0 6px rgba(226,38,43,.08)}.process-step b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(226,38,43,.22);color:var(--red);font-size:12px}.process-step h3{font-size:18px;margin:20px 0 9px}.process-step p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+    .process{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px;align-items:start}
+    .process-step{position:relative;padding:40px 28px 36px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px rgba(10,12,16,.055);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+    .process-step:hover{transform:translateY(-10px)!important;box-shadow:0 28px 64px rgba(10,12,16,.12);border-color:rgba(226,38,43,.32)}
+    .process-step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:46px;color:rgba(226,38,43,.32);font-size:22px;z-index:5;pointer-events:none}
+    .process-step b{position:absolute;right:14px;top:6px;font-size:100px;font-weight:900;color:rgba(226,38,43,.055);letter-spacing:-.1em;line-height:1;width:auto;height:auto;border:none;border-radius:0;display:block;z-index:0;pointer-events:none}
+    .ps-badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;background:rgba(226,38,43,.1);color:var(--red);font-size:12px;font-weight:900;margin-bottom:20px;position:relative;z-index:2}
+    .process-step h3{font-size:19px;margin:0 0 10px;position:relative;z-index:2}
+    .process-step p{font-size:13.5px;color:var(--muted);line-height:1.72;margin:0;position:relative;z-index:2}
 
     .cert-cards-v2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
     .cert-card-v2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;align-items:center;gap:18px;transition:box-shadow .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
@@ -414,7 +440,7 @@
       .main-nav{display:none}.mobile-toggle{display:flex}.hero-content{grid-template-columns:1fr}.hero-panel{max-width:650px}.features{grid-template-columns:repeat(2,1fr)}.products-grid{grid-template-columns:repeat(3,1fr)}.services-grid{grid-template-columns:repeat(2,1fr)}.logistics-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.process{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr);gap:20px}.stat{border-right:0;background:rgba(255,255,255,.035);border-radius:18px}
     }
     @media(max-width:760px){
-      .container{width:min(100% - 28px,1480px)}.wide{width:min(100% - 18px,1680px)}.nav-actions .btn,.lang{display:none}.hero{min-height:auto}.hero-content{padding:70px 0 0;gap:36px}.hero h1{font-size:43px}.hero p{font-size:15px}.hero-panel{display:none}.features{grid-template-columns:1fr}.feature{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding:30px 20px}.block-head{display:block}.section-sub{margin-top:18px}.products-grid,.services-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr}.process-step{border-top:0;border-left:1px dashed #cfd3d8;margin-left:8px}.process-step::before{left:-10px;top:32px}.stats{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.contact-block{padding:64px 0}.block{padding:70px 0!important}
+      .container{width:min(100% - 28px,1480px)}.wide{width:min(100% - 18px,1680px)}.nav-actions .btn,.lang{display:none}.hero{min-height:auto}.hero-content{padding:70px 0 0;gap:36px}.hero h1{font-size:43px}.hero p{font-size:15px}.hero-panel{display:none}.features{grid-template-columns:1fr}.feature{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding:30px 20px}.block-head{display:block}.section-sub{margin-top:18px}.products-grid,.services-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr}.process-step:not(:last-child)::after{display:none}.stats{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.contact-block{padding:64px 0}.block{padding:70px 0!important}
     }
 
     /* ── Focus ring (accessibility) ── */
@@ -437,9 +463,7 @@
     .form-row{margin-bottom:14px}
     .form-row .field-group{margin-bottom:0}
 
-    /* ── Process step hover ── */
-    .process-step{transition:transform .3s var(--ease)}
-    .process-step:hover{transform:translateY(-5px)}
+    /* ── Process step hover — handled in base rule above ── */
 
     /* ── Cert badge hover ── */
     .cert{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
@@ -448,8 +472,7 @@
     /* ── Stats: bolder numbers with glow ── */
     .stat b{font-size:54px!important;text-shadow:0 0 28px rgba(226,38,43,.35)}
 
-    /* ── About floating stat: accent border ── */
-    .floating-stat{border-left:3px solid var(--red)!important;border-radius:0 22px 22px 0!important}
+    /* ── About floating stat: styles baked into base rule ── */
 
     /* ── Service card hover icon tint ── */
     .service-card:hover svg{stroke:var(--red-dark)}
@@ -461,8 +484,9 @@
     }
 
     /* ── Process icons ── */
-    .process-icon{width:44px;height:44px;border-radius:12px;background:rgba(226,38,43,.10);display:flex;align-items:center;justify-content:center;margin:10px auto 14px;color:var(--red)}
-    .process-icon svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .process-icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(226,38,43,.14),rgba(226,38,43,.06));border:1px solid rgba(226,38,43,.18);display:flex;align-items:center;justify-content:center;margin:0 0 20px;color:var(--red);position:relative;z-index:2;transition:all .35s var(--ease)}
+    .process-step:hover .process-icon{background:var(--red);color:#fff;transform:scale(1.06)}
+    .process-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
     /* ── Partner country cards ── */
     .country-card{flex-direction:column;gap:8px;padding:24px 16px;align-items:center;text-align:center}
@@ -486,6 +510,21 @@
     @keyframes lfPulse{0%{transform:scale(1);opacity:1}100%{transform:scale(2.4);opacity:0}}
     /* ── Leaflet overrides ── */
     .leaflet-container{background:#f8f8f6}
+
+    /* ── Product Inquiry Modal ── */
+    .pm-card{max-width:600px!important;background:#fff!important;color:var(--black)!important}
+    .pm-card h3{color:var(--black)}
+    .pm-emoji{font-size:52px;line-height:1;margin-bottom:12px;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.12))}
+    .pm-sub{color:var(--muted);font-size:14px;margin:6px 0 24px;line-height:1.65}
+    .pm-note{font-size:11.5px;color:#9aa0ab;margin:12px 0 0;line-height:1.5;text-align:center}
+    .field-label-light{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#6d737c;margin-bottom:7px}
+    .field-light{width:100%;border:1.5px solid var(--line);background:#fafafa;color:var(--black);border-radius:10px;padding:14px 16px;outline:none;transition:all .25s var(--ease);font:inherit;font-size:14px;display:block}
+    .field-light::placeholder{color:#b0b5bb}
+    .field-light:focus{border-color:rgba(226,38,43,.55);background:#fff;box-shadow:0 0 0 4px rgba(226,38,43,.09)}
+    textarea.field-light{min-height:110px;resize:vertical}
+    .pm-card .field-group{margin-bottom:14px}
+    .pm-card .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    @media(max-width:600px){.pm-card .form-row{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 </head>
@@ -615,12 +654,30 @@
             <button class="tab-btn" data-filter="herbal">Растительные экстракты</button>
             <button class="tab-btn" data-filter="materials">Расходные материалы</button>
           </div>
-          <div class="products-grid stagger" id="productGrid">
-            <article class="product-card" data-cat="api" data-title="API"><div><div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.5 10.8 15.5 7.2M8.5 13.2l7 3.6"></path></svg></div><h3>API</h3><p>Активные фармацевтические ингредиенты для производственных задач.</p></div><span class="card-arrow">Запросить →</span></article>
-            <article class="product-card" data-cat="vitamins" data-title="Витамины"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M10 21h4M12 17v4M7 7h10v10H7z"></path><path d="M9 7V3h6v4"></path></svg></div><h3>Витамины</h3><p>Широкий ассортимент витаминных компонентов и смесей.</p></div><span class="card-arrow">Запросить →</span></article>
-            <article class="product-card" data-cat="amino" data-title="Аминокислоты"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M4 13c5-8 11 8 16 0"></path><path d="M4 7c5 8 11-8 16 0"></path><circle cx="7" cy="10" r="1.5"></circle><circle cx="17" cy="14" r="1.5"></circle></svg></div><h3>Аминокислоты</h3><p>Качественные аминокислоты для разных отраслей производства.</p></div><span class="card-arrow">Запросить →</span></article>
-            <article class="product-card" data-cat="herbal" data-title="Растительные экстракты"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M12 21V9"></path><path d="M12 14C6 14 4 9 4 5c5 0 8 3 8 9z"></path><path d="M12 12c5 0 8-3 8-8-5 0-8 3-8 8z"></path></svg></div><h3>Растительные экстракты</h3><p>Натуральные экстракты премиального качества под запрос.</p></div><span class="card-arrow">Запросить →</span></article>
-            <article class="product-card" data-cat="materials" data-title="Расходные материалы"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"></path><path d="M8 7V4h8v3"></path><path d="M4 12h16"></path></svg></div><h3>Расходные материалы</h3><p>Капсулы, ПВХ-плёнка, фольга, флаконы и упаковочные решения.</p></div><span class="card-arrow">Запросить →</span></article>
+          <!-- ── Carousel (all categories mode) ── -->
+          <div class="carousel-outer" id="carouselOuter">
+            <div class="carousel-track" id="carouselTrack">
+              <article class="product-card" data-cat="api" data-title="API" data-emoji="🧬"><div><span class="product-emoji">🧬</span><h3>API</h3><p>Активные фармацевтические ингредиенты для производственных задач.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="vitamins" data-title="Витамины" data-emoji="💊"><div><span class="product-emoji">💊</span><h3>Витамины</h3><p>Широкий ассортимент витаминных компонентов и смесей.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="amino" data-title="Аминокислоты" data-emoji="🔬"><div><span class="product-emoji">🔬</span><h3>Аминокислоты</h3><p>Качественные аминокислоты для разных отраслей производства.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="herbal" data-title="Растительные экстракты" data-emoji="🌿"><div><span class="product-emoji">🌿</span><h3>Растительные экстракты</h3><p>Натуральные экстракты премиального качества под запрос.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="materials" data-title="Расходные материалы" data-emoji="📦"><div><span class="product-emoji">📦</span><h3>Расходные материалы</h3><p>Капсулы, ПВХ-плёнка, фольга, флаконы и упаковочные решения.</p></div><span class="card-arrow">Запросить →</span></article>
+              <!-- Duplicate set for seamless infinite loop -->
+              <article class="product-card" data-cat="api" data-title="API" data-emoji="🧬" aria-hidden="true"><div><span class="product-emoji">🧬</span><h3>API</h3><p>Активные фармацевтические ингредиенты для производственных задач.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="vitamins" data-title="Витамины" data-emoji="💊" aria-hidden="true"><div><span class="product-emoji">💊</span><h3>Витамины</h3><p>Широкий ассортимент витаминных компонентов и смесей.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="amino" data-title="Аминокислоты" data-emoji="🔬" aria-hidden="true"><div><span class="product-emoji">🔬</span><h3>Аминокислоты</h3><p>Качественные аминокислоты для разных отраслей производства.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="herbal" data-title="Растительные экстракты" data-emoji="🌿" aria-hidden="true"><div><span class="product-emoji">🌿</span><h3>Растительные экстракты</h3><p>Натуральные экстракты премиального качества под запрос.</p></div><span class="card-arrow">Запросить →</span></article>
+              <article class="product-card" data-cat="materials" data-title="Расходные материалы" data-emoji="📦" aria-hidden="true"><div><span class="product-emoji">📦</span><h3>Расходные материалы</h3><p>Капсулы, ПВХ-плёнка, фольга, флаконы и упаковочные решения.</p></div><span class="card-arrow">Запросить →</span></article>
+            </div>
+          </div>
+
+          <!-- ── Filtered grid (category tab mode) ── -->
+          <div class="products-grid stagger" id="productGrid" style="display:none">
+            <article class="product-card" data-cat="api" data-title="API" data-emoji="🧬"><div><span class="product-emoji">🧬</span><h3>API</h3><p>Активные фармацевтические ингредиенты для производственных задач.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="vitamins" data-title="Витамины" data-emoji="💊"><div><span class="product-emoji">💊</span><h3>Витамины</h3><p>Широкий ассортимент витаминных компонентов и смесей.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="amino" data-title="Аминокислоты" data-emoji="🔬"><div><span class="product-emoji">🔬</span><h3>Аминокислоты</h3><p>Качественные аминокислоты для разных отраслей производства.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="herbal" data-title="Растительные экстракты" data-emoji="🌿"><div><span class="product-emoji">🌿</span><h3>Растительные экстракты</h3><p>Натуральные экстракты премиального качества под запрос.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="materials" data-title="Расходные материалы" data-emoji="📦"><div><span class="product-emoji">📦</span><h3>Расходные материалы</h3><p>Капсулы, ПВХ-плёнка, фольга, флаконы и упаковочные решения.</p></div><span class="card-arrow">Запросить →</span></article>
           </div>
         </div>
       </section>
@@ -675,11 +732,11 @@
         <div class="container">
           <div class="block-head reveal"><div class="block-title"><div class="section-kicker">Как мы работаем</div><h2>Пять понятных этапов сотрудничества</h2></div></div>
           <div class="process stagger">
-            <div class="process-step"><b>01</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div><h3 data-i18n="proc1_h">Запрос</h3><p data-i18n="proc1_p">Вы оставляете заявку на интересующую продукцию.</p></div>
-            <div class="process-step"><b>02</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div><h3 data-i18n="proc2_h">Предложение</h3><p data-i18n="proc2_p">Мы подбираем лучшие предложения и условия.</p></div>
-            <div class="process-step"><b>03</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/><path d="M15 17l2 2 4-4"/></svg></div><h3 data-i18n="proc3_h">Договор</h3><p data-i18n="proc3_p">Согласовываем условия и заключаем договор.</p></div>
-            <div class="process-step"><b>04</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3 data-i18n="proc4_h">Поставка</h3><p data-i18n="proc4_p">Организуем поставку и сопровождаем заказ.</p></div>
-            <div class="process-step"><b>05</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><h3 data-i18n="proc5_h">Поддержка</h3><p data-i18n="proc5_p">Мы всегда на связи и готовы помочь.</p></div>
+            <div class="process-step"><b>01</b><span class="ps-badge">01</span><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div><h3 data-i18n="proc1_h">Запрос</h3><p data-i18n="proc1_p">Вы оставляете заявку на интересующую продукцию.</p></div>
+            <div class="process-step"><b>02</b><span class="ps-badge">02</span><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div><h3 data-i18n="proc2_h">Предложение</h3><p data-i18n="proc2_p">Мы подбираем лучшие предложения и условия.</p></div>
+            <div class="process-step"><b>03</b><span class="ps-badge">03</span><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/><path d="M15 17l2 2 4-4"/></svg></div><h3 data-i18n="proc3_h">Договор</h3><p data-i18n="proc3_p">Согласовываем условия и заключаем договор.</p></div>
+            <div class="process-step"><b>04</b><span class="ps-badge">04</span><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3 data-i18n="proc4_h">Поставка</h3><p data-i18n="proc4_p">Организуем поставку и сопровождаем заказ.</p></div>
+            <div class="process-step"><b>05</b><span class="ps-badge">05</span><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><h3 data-i18n="proc5_h">Поддержка</h3><p data-i18n="proc5_p">Мы всегда на связи и готовы помочь.</p></div>
           </div>
         </div>
       </section>
@@ -914,22 +971,7 @@
       });
     }
 
-    const tabButtons = [...document.querySelectorAll('.tab-btn')];
-    const productCards = [...document.querySelectorAll('.product-card')];
-    tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        productCards.forEach((card, i) => {
-          const show = filter === 'all' || card.dataset.cat === filter;
-          card.style.transitionDelay = `${i * 35}ms`;
-          card.style.opacity = show ? '1' : '0';
-          card.style.transform = show ? 'translateY(0)' : 'translateY(14px) scale(.96)';
-          setTimeout(()=>{ card.style.display = show ? 'flex' : 'none'; }, show ? 0 : 260);
-        });
-      });
-    });
+    // Tab + product card handlers moved to end of script (carousel logic)
 
     const modal = document.getElementById('modal');
     const modalTitle = document.getElementById('modalTitle');
@@ -947,13 +989,7 @@
     modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
     document.getElementById('modalCta').addEventListener('click', closeModal);
 
-    document.querySelectorAll('.product-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const input = document.getElementById('fProduct');
-        if(input) input.value = card.dataset.title;
-        scrollToId('contacts');
-      });
-    });
+    // Product card click → productModal (handled at end of script)
 
     document.getElementById('requestForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -1226,10 +1262,11 @@
         .pointRadius(d=>d.size)
         (container);
       globe.controls().autoRotate = true;
-      globe.controls().autoRotateSpeed = 0.4;
+      globe.controls().autoRotateSpeed = 0.45;
       globe.controls().enableZoom = false;
-      globe.pointOfView({lat:45,lng:25,altitude:2.2});
-      window.addEventListener('resize',()=>globe.width(container.offsetWidth));
+      globe.pointOfView({lat:20,lng:15,altitude:1.9});
+      requestAnimationFrame(()=>globe.width(container.offsetWidth).height(container.offsetHeight));
+      window.addEventListener('resize',()=>globe.width(container.offsetWidth).height(container.offsetHeight));
     })();
 
     // ─── World Map (Leaflet) ───
@@ -1277,6 +1314,116 @@
     if(qmEl) qmObs.observe(qmEl);
 
     updateActiveNav();
+
   </script>
+
+  <!-- ── Product cards + tabs + modal handlers (separate script so modal is in DOM) ── -->
+  <script>
+    (function(){
+      // Product card → inquiry modal
+      document.querySelectorAll('.product-card').forEach(function(card){
+        card.addEventListener('click', function(){
+          if(card.getAttribute('aria-hidden') === 'true') return;
+          var pModal = document.getElementById('productModal');
+          var pEmoji = document.getElementById('pmEmoji');
+          var pTitle = document.getElementById('pmTitle');
+          if(pEmoji) pEmoji.textContent = card.dataset.emoji || '🧬';
+          if(pTitle) pTitle.textContent = 'Запрос: ' + card.dataset.title;
+          if(pModal) pModal.classList.add('open');
+        });
+      });
+
+      // Modal close (backdrop + close button)
+      document.addEventListener('click', function(e){
+        var pModal = document.getElementById('productModal');
+        if(!pModal) return;
+        if(e.target.id === 'pmClose' || e.target === pModal) pModal.classList.remove('open');
+      });
+
+      // Product inquiry form submit
+      document.addEventListener('submit', function(e){
+        if(e.target.id !== 'productInquiryForm') return;
+        e.preventDefault();
+        var btn = e.target.querySelector('button[type="submit"]');
+        var oldText = btn.textContent;
+        btn.textContent = 'Заявка отправлена ✓';
+        btn.style.background = '#19a55a';
+        btn.disabled = true;
+        setTimeout(function(){
+          var pModal = document.getElementById('productModal');
+          btn.textContent = oldText;
+          btn.style.background = '';
+          btn.disabled = false;
+          if(pModal) pModal.classList.remove('open');
+          e.target.reset();
+        }, 2400);
+      });
+
+      // Product tabs: carousel ↔ filtered grid
+      var carouselOuter = document.getElementById('carouselOuter');
+      var productGrid = document.getElementById('productGrid');
+      document.querySelectorAll('.tab-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+          btn.classList.add('active');
+          var filter = btn.dataset.filter;
+          if(filter === 'all'){
+            if(carouselOuter) carouselOuter.style.display = '';
+            if(productGrid) productGrid.style.display = 'none';
+          } else {
+            if(carouselOuter) carouselOuter.style.display = 'none';
+            if(productGrid){
+              productGrid.style.display = '';
+              productGrid.querySelectorAll('.product-card').forEach(function(card, i){
+                var show = card.dataset.cat === filter;
+                card.style.transitionDelay = show ? (i * 60) + 'ms' : '0ms';
+                card.style.opacity = show ? '1' : '0';
+                card.style.transform = show ? '' : 'scale(0.94) translateY(16px)';
+                card.style.pointerEvents = show ? '' : 'none';
+                setTimeout(function(){ card.style.display = show ? '' : 'none'; }, show ? 0 : 350);
+              });
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- ── Product Inquiry Modal ── -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-card pm-card">
+      <div class="modal-top">
+        <div>
+          <span class="pm-emoji" id="pmEmoji">🧬</span>
+          <h3 id="pmTitle">Запрос на продукцию</h3>
+          <p class="pm-sub">Заполните форму — мы свяжемся в течение рабочего дня.</p>
+        </div>
+        <button class="close" id="pmClose" aria-label="Закрыть">×</button>
+      </div>
+      <form id="productInquiryForm" autocomplete="off">
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label-light" for="piName">Имя *</label>
+            <input class="field-light" id="piName" type="text" placeholder="Ваше имя" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label-light" for="piContact">Email / Телефон *</label>
+            <input class="field-light" id="piContact" type="text" placeholder="Email или телефон" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label-light" for="piCompany">Компания</label>
+          <input class="field-light" id="piCompany" type="text" placeholder="Название компании" />
+        </div>
+        <div class="field-group">
+          <label class="field-label-light" for="piMessage">Сообщение</label>
+          <textarea class="field-light" id="piMessage" placeholder="Опишите ваш запрос..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;height:54px;margin-top:8px">Отправить запрос →</button>
+        <p class="pm-note">Нажимая «Отправить», вы соглашаетесь с политикой обработки данных.</p>
+      </form>
+    </div>
+  </div>
+
 </body>
 </html>
