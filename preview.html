@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Альянс Група 95 — фармацевтичні субстанції та світова логістика</title>
+  <meta name="description" content="Современный сайт компании по закупке, продаже фармацевтических субстанций и организации логистики по всему миру." />
+  <style>
+    :root{
+      --red:#e2262b;
+      --red-dark:#b9161b;
+      --black:#0b0d10;
+      --black-soft:#12161c;
+      --white:#ffffff;
+      --paper:#f5f5f6;
+      --muted:#6d737c;
+      --line:#e6e7ea;
+      --card:#ffffff;
+      --shadow:0 24px 70px rgba(10,12,16,.10);
+      --radius:28px;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color:var(--black);
+      background:var(--paper);
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+
+    .site-shell{
+      background:
+        radial-gradient(circle at 15% 8%, rgba(226,38,43,.08), transparent 26rem),
+        radial-gradient(circle at 85% 0%, rgba(10,12,16,.08), transparent 24rem),
+        var(--paper);
+    }
+
+    .container{width:min(1480px, calc(100% - 48px)); margin-inline:auto}
+    .wide{width:min(1680px, calc(100% - 32px)); margin-inline:auto}
+
+    .topbar{
+      position:fixed;
+      z-index:100;
+      top:0;
+      left:0;
+      right:0;
+      padding:18px 0;
+      transition:all .35s var(--ease);
+    }
+
+    .topbar.scrolled{
+      padding:10px 0;
+      background:rgba(255,255,255,.78);
+      backdrop-filter: blur(22px);
+      border-bottom:1px solid rgba(230,231,234,.72);
+      box-shadow:0 14px 40px rgba(15,17,21,.08);
+    }
+
+    .nav-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px;
+      padding:0 10px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      min-width:max-content;
+    }
+
+    .brand-mark{display:none}
+    .brand>span{display:none}
+
+    .brand-logo{height:42px;width:auto;display:block}
+    .brand-logo .wv{fill:#e2262b}
+    .brand-logo .lt{fill:#ffffff;transition:fill .35s var(--ease)}
+    .brand-logo .ls{fill:rgba(255,255,255,.72);transition:fill .35s var(--ease)}
+    .topbar.scrolled .brand-logo .lt{fill:#e2262b}
+    .topbar.scrolled .brand-logo .ls{fill:#b9161b}
+    .footer .brand-logo .lt{fill:#ffffff}
+    .footer .brand-logo .ls{fill:rgba(255,255,255,.68)}
+
+    .main-nav{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      padding:7px;
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      backdrop-filter: blur(16px);
+      transition:all .35s var(--ease);
+    }
+    .topbar.scrolled .main-nav{
+      border-color:rgba(10,12,16,.08);
+      background:rgba(255,255,255,.72);
+    }
+
+    .nav-link{
+      position:relative;
+      border:0;
+      color:rgba(255,255,255,.72);
+      background:transparent;
+      border-radius:999px;
+      padding:10px 15px;
+      font-size:13px;
+      font-weight:700;
+      transition:all .3s var(--ease);
+      white-space:nowrap;
+    }
+    .topbar.scrolled .nav-link{color:#555c66}
+    .nav-link:hover,.nav-link.active{
+      color:#fff;
+      background:rgba(226,38,43,.92);
+      transform:translateY(-1px);
+    }
+    .topbar.scrolled .nav-link:hover,.topbar.scrolled .nav-link.active{color:#fff}
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .lang{
+      height:44px;
+      padding:0 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.15);
+      color:#fff;
+      background:rgba(255,255,255,.06);
+      backdrop-filter: blur(16px);
+      font-size:12px;
+      font-weight:800;
+      transition:all .35s var(--ease);
+    }
+    .topbar.scrolled .lang{
+      color:var(--black);
+      border-color:rgba(10,12,16,.08);
+      background:rgba(255,255,255,.76);
+    }
+    .btn{
+      border:0;
+      border-radius:7px;
+      min-height:46px;
+      padding:0 22px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      color:#fff;
+      background:var(--red);
+      font-size:13px;
+      font-weight:800;
+      box-shadow:0 18px 35px rgba(226,38,43,.28);
+      transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-3px); background:var(--red-dark); box-shadow:0 22px 50px rgba(226,38,43,.34)}
+    .btn.outline{
+      color:#fff;
+      background:transparent;
+      border:1px solid rgba(255,255,255,.38);
+      box-shadow:none;
+    }
+    .btn.outline:hover{border-color:rgba(255,255,255,.75); background:rgba(255,255,255,.08)}
+    .btn.light{
+      color:var(--black);
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .btn.light:hover{color:var(--red); box-shadow:0 18px 40px rgba(10,12,16,.08)}
+
+    .mobile-toggle{display:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;width:46px;height:46px;align-items:center;justify-content:center}
+    .topbar.scrolled .mobile-toggle{color:var(--black);border-color:rgba(10,12,16,.10);background:#fff}
+
+    .hero{
+      position:relative;
+      min-height:780px;
+      padding:112px 0 0;
+      background:
+        radial-gradient(circle at 72% 30%, rgba(226,38,43,.25), transparent 20rem),
+        radial-gradient(circle at 58% 22%, rgba(255,255,255,.08), transparent 18rem),
+        linear-gradient(135deg,#050608 0%,#0c1118 48%,#040507 100%);
+      overflow:hidden;
+      color:#fff;
+    }
+    #moleculeCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.88}
+    .hero-noise{
+      position:absolute;inset:0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:54px 54px;
+      mask-image:linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,1), rgba(0,0,0,.45));
+      pointer-events:none;
+    }
+    .hero-glow{
+      position:absolute;
+      width:520px;height:520px;
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:50%;
+      right:10%;top:18%;
+      animation:spin 42s linear infinite;
+    }
+    .hero-glow::before,.hero-glow::after{
+      content:"";position:absolute;border-radius:50%;inset:58px;border:1px solid rgba(226,38,43,.18)
+    }
+    .hero-glow::after{inset:124px;border-color:rgba(255,255,255,.12);animation:spin 24s linear infinite reverse}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .hero-content{
+      position:relative;z-index:3;
+      min-height:555px;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 530px;
+      align-items:center;
+      gap:64px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:13px;
+      font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--red);
+      margin-bottom:30px;
+    }
+    .eyebrow::before{content:"";width:58px;height:2px;background:var(--red);display:block}
+    .hero h1{
+      margin:0;
+      max-width:780px;
+      font-size:clamp(42px, 4.8vw, 78px);
+      line-height:1.06;
+      letter-spacing:-.065em;
+      font-weight:900;
+    }
+    .hero h1 span{color:var(--red)}
+    .hero p{
+      margin:26px 0 0;
+      max-width:560px;
+      color:rgba(255,255,255,.76);
+      line-height:1.82;
+      font-size:17px;
+    }
+    .hero-cta{display:flex;gap:14px;align-items:center;margin-top:42px;flex-wrap:wrap}
+
+    .hero-panel{
+      position:relative;
+      border-radius:34px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+      backdrop-filter: blur(18px);
+      box-shadow:0 30px 100px rgba(0,0,0,.32);
+      transform-style:preserve-3d;
+      transition:transform .35s var(--ease);
+    }
+    .hero-panel:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-2deg)}
+    .hero-card-inner{
+      min-height:470px;
+      border-radius:24px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(226,38,43,.32), transparent 9rem),
+        radial-gradient(circle at 70% 68%, rgba(255,255,255,.12), transparent 14rem),
+        linear-gradient(145deg,#151b24,#07090d);
+      position:relative;
+      padding:32px;
+    }
+    .orbital{
+      position:absolute;
+      right:-62px;top:20px;
+      width:390px;height:390px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.12);
+      animation:spin 34s linear infinite;
+    }
+    .orbital span{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:0 0 34px rgba(226,38,43,.8)}
+    .orbital span:nth-child(1){left:52%;top:-11px}.orbital span:nth-child(2){left:8%;bottom:44px;background:#fff}.orbital span:nth-child(3){right:-10px;top:44%}
+    .dashboard-title{position:relative;z-index:2;max-width:300px}
+    .dashboard-title small{font-weight:900;text-transform:uppercase;letter-spacing:.22em;color:#ff9b9f;font-size:11px}
+    .dashboard-title h3{margin:14px 0 0;font-size:31px;line-height:1.1;letter-spacing:-.04em}
+    .mini-cards{position:absolute;left:24px;right:24px;bottom:24px;display:grid;gap:12px;z-index:2}
+    .mini-card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 17px;border-radius:16px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.08);backdrop-filter:blur(16px);transition:all .35s var(--ease)}
+    .mini-card:hover{background:rgba(226,38,43,.18);transform:translateX(8px)}
+    .mini-card span{color:rgba(255,255,255,.64);font-size:13px}.mini-card strong{font-size:13px}
+
+    .feature-strip{
+      position:relative;z-index:5;
+      margin-top:0;
+      background:linear-gradient(135deg,#0d1015,#06070a);
+      border-top:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .features{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      min-height:160px;
+    }
+    .feature{
+      display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:start;
+      padding:42px 34px;
+      border-right:1px solid rgba(255,255,255,.08);
+      transition:background .35s var(--ease), transform .35s var(--ease);
+    }
+    .feature:hover{background:rgba(255,255,255,.04);transform:translateY(-4px)}
+    .feature:last-child{border-right:0}
+    .icon-wrap{
+      width:52px;height:52px;border-radius:18px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;position:relative;
+    }
+    .icon-wrap svg{width:27px;height:27px;stroke:var(--red);stroke-width:1.7;fill:none}
+    .feature h4{margin:0;color:#fff;font-size:16px}.feature p{margin:10px 0 0;color:rgba(255,255,255,.60);font-size:13px;line-height:1.7}
+
+    section.block{padding:94px 0;background:#fff;position:relative;overflow:hidden}
+    section.block.alt{background:#f7f7f8}
+    section.block.dark{background:linear-gradient(135deg,#090b0f,#10151c);color:#fff}
+    .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:34px;margin-bottom:44px}
+    .block-title{max-width:760px}
+    .section-kicker{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.20em;font-size:12px;font-weight:900;color:var(--red);margin-bottom:18px}
+    .section-kicker::before{content:"";width:28px;height:2px;background:var(--red)}
+    h2{margin:0;font-size:clamp(34px,3.2vw,56px);line-height:1.04;letter-spacing:-.055em;font-weight:900}
+    .section-sub{max-width:540px;color:var(--muted);line-height:1.82;margin:0;font-size:16px}.dark .section-sub{color:rgba(255,255,255,.66)}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:58px;align-items:center}
+    .about-copy p{color:var(--muted);line-height:1.9;margin:22px 0 0;max-width:660px}
+    .about-visual{
+      position:relative;
+      min-height:480px;
+      border-radius:var(--radius);
+      background:#060a11;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    #globeViz{position:absolute;inset:0;width:100%;height:100%}
+    .globe-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+    .floating-stat{
+      position:absolute;left:42px;bottom:42px;
+      min-width:205px;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 28px 70px rgba(10,12,16,.15);
+      transform:translateY(0);animation:floaty 4.8s ease-in-out infinite;
+    }
+    .floating-stat b{font-size:44px;color:var(--red);letter-spacing:-.06em}.floating-stat span{display:block;color:#505761;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    @keyframes floaty{50%{transform:translateY(-12px)}}
+
+    .product-tabs{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 30px}
+    .tab-btn{border:1px solid var(--line);background:#fff;color:#4f5660;border-radius:999px;padding:12px 19px;font-size:13px;font-weight:800;transition:all .3s var(--ease)}
+    .tab-btn:hover,.tab-btn.active{color:#fff;background:var(--red);border-color:var(--red);box-shadow:0 18px 34px rgba(226,38,43,.20);transform:translateY(-3px)}
+    .products-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+    .product-card{
+      min-height:285px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden;box-shadow:0 14px 44px rgba(10,12,16,.04);transition:all .4s var(--ease);display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .product-card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 50% -10%, rgba(226,38,43,.16), transparent 54%);opacity:0;transition:.4s var(--ease)}
+    .product-card:hover{transform:translateY(-12px);box-shadow:0 28px 70px rgba(10,12,16,.10);border-color:rgba(226,38,43,.28)}
+    .product-card:hover::before{opacity:1}
+    .product-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(226,38,43,.32);color:var(--red);position:relative;z-index:2;transition:all .4s var(--ease)}
+    .product-card:hover .product-icon{background:var(--red);color:#fff;transform:rotate(-8deg) scale(1.07)}
+    .product-icon svg{width:33px;height:33px;stroke:currentColor;stroke-width:1.7;fill:none}
+    .product-card h3{font-size:18px;margin:28px 0 10px;letter-spacing:-.03em;position:relative;z-index:2}.product-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;position:relative;z-index:2}.card-arrow{position:relative;z-index:2;color:var(--red);font-weight:900;margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-size:13px}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;min-height:220px;position:relative;overflow:hidden;transition:all .35s var(--ease);cursor:pointer}
+    .service-card:hover{transform:translateY(-10px);box-shadow:var(--shadow);border-color:rgba(226,38,43,.24)}
+    .service-card .num{position:absolute;right:24px;top:20px;color:#eef0f2;font-size:54px;font-weight:900;letter-spacing:-.08em}.service-card:hover .num{color:rgba(226,38,43,.10)}
+    .service-card svg{width:34px;height:34px;stroke:var(--red);stroke-width:1.8;fill:none}.service-card h3{margin:24px 0 11px;font-size:20px}.service-card p{margin:0;color:var(--muted);line-height:1.72;font-size:14px}
+
+    .stats-band{padding:50px 0;background:linear-gradient(135deg,#090b0f,#111720);color:#fff;overflow:hidden;position:relative}.stats-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%, rgba(226,38,43,.28), transparent 30rem);opacity:.8}.stats{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0}.stat{padding:10px 30px;border-right:1px solid rgba(255,255,255,.10)}.stat:last-child{border-right:0}.stat b{display:block;font-size:42px;color:var(--red);letter-spacing:-.07em}.stat span{display:block;color:rgba(255,255,255,.66);font-size:13px;margin-top:6px}
+
+    .logistics-grid{display:grid;grid-template-columns:440px 1fr;gap:54px;align-items:center}
+    .route-list{display:grid;gap:20px}.route-item{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}.route-item .route-icon{width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--red);box-shadow:0 12px 34px rgba(10,12,16,.05)}.route-item h3{margin:0;font-size:18px}.route-item p{margin:7px 0 0;color:var(--muted);line-height:1.65;font-size:14px}
+    .map-card{min-height:465px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;border:1px solid var(--line)}
+    #leafletMap{width:100%;height:100%;min-height:465px}
+
+    .process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px}.process-step{position:relative;padding:28px 22px;border-top:1px dashed #cfd3d8}.process-step::before{content:"";position:absolute;left:22px;top:-10px;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid rgba(226,38,43,.45);box-shadow:0 0 0 6px rgba(226,38,43,.08)}.process-step b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(226,38,43,.22);color:var(--red);font-size:12px}.process-step h3{font-size:18px;margin:20px 0 9px}.process-step p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+
+    .cert-cards-v2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+    .cert-card-v2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;align-items:center;gap:18px;transition:box-shadow .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+    .cert-card-v2:hover{border-color:rgba(226,38,43,.3);box-shadow:0 12px 32px rgba(226,38,43,.09);transform:translateY(-3px)}
+    .cert-icon-v2{width:50px;height:50px;border-radius:13px;background:rgba(226,38,43,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cert-icon-v2 svg{width:25px;height:25px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .cert-info-v2{flex:1}
+    .cert-info-v2 h3{font-size:15px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em;color:var(--black)}
+    .cert-info-v2 p{font-size:12.5px;color:#6b7280;line-height:1.55;margin:0}
+    .cert-badge-v2{font-size:11px;font-weight:700;color:var(--red);background:rgba(226,38,43,.08);padding:5px 10px;border-radius:99px;white-space:nowrap;flex-shrink:0}
+    @media(max-width:680px){.cert-cards-v2{grid-template-columns:1fr}}
+
+    .partners-list{display:flex;flex-direction:column;gap:12px;margin-top:36px}
+    .partner-h{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 26px;cursor:pointer;transition:box-shadow .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+    .partner-h:hover{border-color:rgba(226,38,43,.25);box-shadow:0 8px 24px rgba(226,38,43,.08);transform:translateX(5px)}
+    .partner-h-flag{font-size:32px;line-height:1;width:44px;text-align:center;flex-shrink:0}
+    .partner-h-info{flex:1}
+    .partner-h-country{font-size:16px;font-weight:800;color:var(--black);margin-bottom:3px;letter-spacing:-.02em}
+    .partner-h-spec{font-size:13px;color:#6b7280}
+    .partner-h-badge{font-size:11.5px;font-weight:700;color:var(--red);display:flex;align-items:center;gap:5px;white-space:nowrap}
+    .partner-h-badge svg{flex-shrink:0}
+    @media(max-width:680px){.partner-h{padding:14px 16px;gap:14px}.partner-h-flag{font-size:26px;width:36px}}
+
+    .contact-block{background:linear-gradient(135deg,#090b0f,#111720);color:#fff;border-radius:0;padding:88px 0;position:relative;overflow:hidden}.contact-block::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%, rgba(226,38,43,.20), transparent 22rem), radial-gradient(circle at 88% 76%, rgba(226,38,43,.18), transparent 24rem)}.contact-grid{position:relative;display:grid;grid-template-columns:1fr 580px;gap:70px;align-items:center}.contact-points{display:grid;gap:18px;margin-top:36px}.contact-point{display:flex;gap:16px;align-items:center;color:rgba(255,255,255,.78)}.contact-point .dot{width:38px;height:38px;border-radius:12px;background:rgba(226,38,43,.18);display:grid;place-items:center;color:var(--red)}.form{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);backdrop-filter:blur(18px);padding:26px;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.25)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{width:100%;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#fff;border-radius:7px;padding:17px 18px;outline:none;transition:all .25s var(--ease);margin-bottom:14px}.field::placeholder{color:rgba(255,255,255,.44)}.field:focus{border-color:rgba(226,38,43,.72);box-shadow:0 0 0 4px rgba(226,38,43,.12)}textarea.field{min-height:130px;resize:vertical}.form .btn{width:100%;height:54px;margin-top:4px}.form-note{font-size:12px;color:rgba(255,255,255,.48);line-height:1.6;margin:14px 0 0}
+
+    .footer{background:#090b0f;color:#fff;padding:54px 0 30px}.footer-grid{display:grid;grid-template-columns:1.1fr .7fr .8fr;gap:60px}.footer p,.footer a{color:rgba(255,255,255,.62);font-size:14px;line-height:1.8}.footer h4{margin:0 0 16px}.footer-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid rgba(255,255,255,.09);margin-top:42px;padding-top:24px;color:rgba(255,255,255,.45);font-size:13px}
+
+    .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:translateY(0)}.stagger > *{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.stagger.in > *{opacity:1;transform:translateY(0)}.stagger.in > *:nth-child(1){transition-delay:.05s}.stagger.in > *:nth-child(2){transition-delay:.12s}.stagger.in > *:nth-child(3){transition-delay:.19s}.stagger.in > *:nth-child(4){transition-delay:.26s}.stagger.in > *:nth-child(5){transition-delay:.33s}.stagger.in > *:nth-child(6){transition-delay:.40s}
+
+    .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(7,8,10,.62);backdrop-filter:blur(12px)}.modal.open{display:flex}.modal-card{width:min(680px,100%);border-radius:24px;background:#fff;padding:34px;box-shadow:0 34px 120px rgba(0,0,0,.35);transform:scale(.94) translateY(18px);opacity:0;transition:all .35s var(--ease)}.modal.open .modal-card{transform:scale(1) translateY(0);opacity:1}.modal-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.modal h3{margin:0;font-size:32px;letter-spacing:-.04em}.modal p{color:var(--muted);line-height:1.8}.close{width:44px;height:44px;border:0;border-radius:14px;background:#f1f2f4;font-size:24px;color:#111}
+
+    .mobile-menu{position:fixed;z-index:180;top:0;right:0;width:min(380px,86vw);height:100dvh;background:#fff;box-shadow:-30px 0 100px rgba(0,0,0,.26);transform:translateX(105%);transition:transform .4s var(--ease);padding:28px;display:grid;align-content:start;gap:14px}.mobile-menu.open{transform:translateX(0)}.mobile-menu button{border:0;background:#f4f4f5;border-radius:16px;text-align:left;padding:17px 18px;font-weight:900}.mobile-menu button:hover{background:var(--red);color:#fff}.mobile-close{width:48px!important;height:48px!important;padding:0!important;text-align:center!important;justify-self:end!important;font-size:24px!important}
+
+    @media(max-width:1180px){
+      .main-nav{display:none}.mobile-toggle{display:flex}.hero-content{grid-template-columns:1fr}.hero-panel{max-width:650px}.features{grid-template-columns:repeat(2,1fr)}.products-grid{grid-template-columns:repeat(3,1fr)}.services-grid{grid-template-columns:repeat(2,1fr)}.logistics-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.process{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr);gap:20px}.stat{border-right:0;background:rgba(255,255,255,.035);border-radius:18px}
+    }
+    @media(max-width:760px){
+      .container{width:min(100% - 28px,1480px)}.wide{width:min(100% - 18px,1680px)}.nav-actions .btn,.lang{display:none}.hero{min-height:auto}.hero-content{padding:70px 0 0;gap:36px}.hero h1{font-size:43px}.hero p{font-size:15px}.hero-panel{display:none}.features{grid-template-columns:1fr}.feature{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding:30px 20px}.block-head{display:block}.section-sub{margin-top:18px}.products-grid,.services-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr}.process-step{border-top:0;border-left:1px dashed #cfd3d8;margin-left:8px}.process-step::before{left:-10px;top:32px}.stats{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:block}.contact-block{padding:64px 0}.block{padding:70px 0!important}
+    }
+
+    /* ── Focus ring (accessibility) ── */
+    :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+
+    /* ── Cursor on interactive cards ── */
+    .product-card{cursor:pointer}
+    .partner-card{cursor:pointer}
+
+    /* ── Scroll offset for fixed nav ── */
+    section[id],#stats{scroll-margin-top:90px}
+
+    /* ── SVG icon sizing for route & contact icons ── */
+    .route-icon svg,.contact-point .dot svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+    /* ── Form labels & field groups ── */
+    .field-label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.52);margin-bottom:7px}
+    .field-group{margin-bottom:14px}
+    .field-group .field{margin-bottom:0}
+    .form-row{margin-bottom:14px}
+    .form-row .field-group{margin-bottom:0}
+
+    /* ── Process step hover ── */
+    .process-step{transition:transform .3s var(--ease)}
+    .process-step:hover{transform:translateY(-5px)}
+
+    /* ── Cert badge hover ── */
+    .cert{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+    .cert:hover{transform:scale(1.07);border-color:rgba(226,38,43,.36);box-shadow:0 16px 40px rgba(226,38,43,.12)}
+
+    /* ── Stats: bolder numbers with glow ── */
+    .stat b{font-size:54px!important;text-shadow:0 0 28px rgba(226,38,43,.35)}
+
+    /* ── About floating stat: accent border ── */
+    .floating-stat{border-left:3px solid var(--red)!important;border-radius:0 22px 22px 0!important}
+
+    /* ── Service card hover icon tint ── */
+    .service-card:hover svg{stroke:var(--red-dark)}
+
+    /* ── Reduced motion ── */
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+      #moleculeCanvas{opacity:0!important}
+    }
+
+    /* ── Process icons ── */
+    .process-icon{width:44px;height:44px;border-radius:12px;background:rgba(226,38,43,.10);display:flex;align-items:center;justify-content:center;margin:10px auto 14px;color:var(--red)}
+    .process-icon svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+    /* ── Partner country cards ── */
+    .country-card{flex-direction:column;gap:8px;padding:24px 16px;align-items:center;text-align:center}
+    .country-flag{font-size:38px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.15))}
+    .country-name{font-size:15px;font-weight:700;color:var(--black);letter-spacing:-.01em}
+    .country-badge{font-size:11px;font-weight:600;color:var(--red);display:flex;align-items:center;gap:4px;white-space:nowrap}
+    .country-badge svg{color:var(--red);flex-shrink:0}
+
+    /* ── Quality metrics ── */
+    .quality-metrics{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+    .qm-item{}
+    .qm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:600;color:rgba(11,13,16,.72)}
+    .qm-val{font-size:12px;font-weight:800;color:var(--red)}
+    .qm-bar{height:6px;background:rgba(226,38,43,.12);border-radius:99px;overflow:hidden}
+    .qm-fill{height:100%;background:linear-gradient(90deg,var(--red-dark),var(--red));border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+    .qm-fill.animated{transform:scaleX(1)}
+
+    /* ── Leaflet marker pulse ── */
+    .lf-pulse-outer{width:22px;height:22px;border-radius:50%;background:rgba(226,38,43,.22);animation:lfPulse 1.8s ease-out infinite;display:flex;align-items:center;justify-content:center}
+    .lf-pulse-inner{width:10px;height:10px;border-radius:50%;background:#e2262b;box-shadow:0 0 0 2px #fff}
+    @keyframes lfPulse{0%{transform:scale(1);opacity:1}100%{transform:scale(2.4);opacity:0}}
+    /* ── Leaflet overrides ── */
+    .leaflet-container{background:#f8f8f6}
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar" id="topbar">
+      <div class="wide nav-wrap">
+        <a class="brand" href="#home" aria-label="Альянс Група 95">
+          <svg class="brand-logo" viewBox="0 0 200 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Альянс Група 95">
+            <path class="wv" d="M0,4 Q11,0 22,5 Q33,10 44,5 L44,12 Q33,17 22,12 Q11,7 0,11 Z"/>
+            <path class="wv" d="M0,17 Q11,13 22,18 Q33,23 44,18 L44,25 Q33,30 22,25 Q11,20 0,24 Z"/>
+            <path class="wv" d="M0,30 Q11,26 22,31 Q33,36 44,31 L44,38 Q33,43 22,38 Q11,33 0,37 Z"/>
+            <text class="lt" x="54" y="22" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="900" letter-spacing="-0.5">АЛЬЯНС</text>
+            <text class="ls" x="54" y="37" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">ГРУПА 95</text>
+          </svg>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <button class="nav-link active" data-scroll="home" data-i18n="nav_home">Главная</button>
+          <button class="nav-link" data-scroll="about" data-i18n="nav_about">О компании</button>
+          <button class="nav-link" data-scroll="products" data-i18n="nav_products">Продукция</button>
+          <button class="nav-link" data-scroll="services" data-i18n="nav_services">Услуги</button>
+          <button class="nav-link" data-scroll="logistics" data-i18n="nav_logistics">Логистика</button>
+          <button class="nav-link" data-scroll="quality" data-i18n="nav_quality">Качество</button>
+          <button class="nav-link" data-scroll="contacts" data-i18n="nav_contacts">Контакты</button>
+        </nav>
+        <div class="nav-actions">
+          <button class="lang" id="langBtn">RU ▾</button>
+          <a class="btn" href="#contacts" data-i18n="hero_cta1_short">Связаться с нами</a>
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="22" height="22" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <aside class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
+      <button class="mobile-close" id="mobileClose">×</button>
+      <button data-scroll="home" data-i18n="nav_home">Главная</button>
+      <button data-scroll="about" data-i18n="nav_about">О компании</button>
+      <button data-scroll="products" data-i18n="nav_products">Продукция</button>
+      <button data-scroll="services" data-i18n="nav_services">Услуги</button>
+      <button data-scroll="logistics" data-i18n="nav_logistics">Логистика</button>
+      <button data-scroll="quality" data-i18n="nav_quality">Качество</button>
+      <button data-scroll="contacts" data-i18n="nav_contacts">Контакты</button>
+    </aside>
+
+    <main>
+      <section class="hero" id="home">
+        <canvas id="moleculeCanvas"></canvas>
+        <div class="hero-noise"></div>
+        <div class="hero-glow"></div>
+        <div class="container hero-content">
+          <div class="reveal in">
+            <div class="eyebrow" data-i18n="eyebrow">АЛЬЯНС ГРУПА 95</div>
+            <h1 data-i18n-html="hero_h1">Ваш надёжный партнёр в поставках <span>фармацевтических субстанций</span> по всему миру</h1>
+            <p data-i18n="hero_sub">Мы соединяем производителей, клиентов и логистику в единую систему: поиск фарм-сырья, проверка качества, закупка, документы и доставка до вашего производства.</p>
+            <div class="hero-cta">
+              <a class="btn" href="#contacts" data-i18n="hero_cta1">Связаться с нами →</a>
+              <a class="btn outline" href="#about" data-i18n="hero_cta2">Подробнее о компании</a>
+            </div>
+          </div>
+          <div class="hero-panel reveal in" id="tiltPanel">
+            <div class="hero-card-inner">
+              <div class="orbital"><span></span><span></span><span></span></div>
+              <div class="dashboard-title">
+                <small>Global supply dashboard</small>
+                <h3>Закупка, качество и логистика под контролем</h3>
+              </div>
+              <div class="mini-cards">
+                <div class="mini-card"><span>Категория</span><strong>API / In bulk</strong></div>
+                <div class="mini-card"><span>Маршрут</span><strong>EU · India · China · UA</strong></div>
+                <div class="mini-card"><span>Документы</span><strong>COA · GMP · ISO</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-strip">
+          <div class="wide features stagger in">
+            <article class="feature">
+              <div class="icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></div>
+              <div><h4>Глобальные поставки</h4><p>Работаем с проверенными производителями и поставщиками по всему миру.</p></div>
+            </article>
+            <article class="feature">
+              <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5z"></path><path d="M12 22V12M3.5 7.5 12 12l8.5-4.5"></path></svg></div>
+              <div><h4>Полный спектр услуг</h4><p>Закупка, логистика, таможенное оформление и сопровождение заказа.</p></div>
+            </article>
+            <article class="feature">
+              <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-5"></path></svg></div>
+              <div><h4>Гарантия качества</h4><p>Контроль документации, происхождения и соответствия стандартам.</p></div>
+            </article>
+            <article class="feature">
+              <div class="icon-wrap"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path><path d="M12 7v5l3 2"></path></svg></div>
+              <div><h4>Надёжность и опыт</h4><p>Многолетняя работа и индивидуальный подход к каждому клиенту.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="about">
+        <div class="container about-grid">
+          <div class="about-copy reveal">
+            <div class="section-kicker">О компании</div>
+            <h2 data-i18n="about_h2">Альянс Група 95 — международная сеть и экспертиза в фармацевтической отрасли.</h2>
+            <p>Мы помогаем фармацевтическим, ветеринарным, косметическим и пищевым производствам находить качественные субстанции, расходные материалы и решения для поставок.</p>
+            <p>Новый формат сайта делает акцент на доверии: опыт, документы, логистика, партнёры, быстрый запрос и понятный путь клиента от потребности до поставки.</p>
+            <div class="hero-cta"><a class="btn light" href="#services">Смотреть услуги →</a></div>
+          </div>
+          <div class="about-visual reveal">
+            <div id="globeViz"></div>
+            <div class="floating-stat"><b>50+</b><span>стран поставок</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block alt" id="products">
+        <div class="container">
+          <div class="block-head reveal">
+            <div class="block-title">
+              <div class="section-kicker">Продукция</div>
+              <h2>Широкий ассортимент фармацевтических субстанций</h2>
+            </div>
+            <p class="section-sub">Карточки открываются и меняются по вкладкам. Это можно расширить до полноценного каталога с фильтрацией, поиском и формой запроса цены.</p>
+          </div>
+          <div class="product-tabs reveal" role="tablist">
+            <button class="tab-btn active" data-filter="all">Все категории</button>
+            <button class="tab-btn" data-filter="api">API</button>
+            <button class="tab-btn" data-filter="vitamins">Витамины</button>
+            <button class="tab-btn" data-filter="amino">Аминокислоты</button>
+            <button class="tab-btn" data-filter="herbal">Растительные экстракты</button>
+            <button class="tab-btn" data-filter="materials">Расходные материалы</button>
+          </div>
+          <div class="products-grid stagger" id="productGrid">
+            <article class="product-card" data-cat="api" data-title="API"><div><div class="product-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M8.5 10.8 15.5 7.2M8.5 13.2l7 3.6"></path></svg></div><h3>API</h3><p>Активные фармацевтические ингредиенты для производственных задач.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="vitamins" data-title="Витамины"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M10 21h4M12 17v4M7 7h10v10H7z"></path><path d="M9 7V3h6v4"></path></svg></div><h3>Витамины</h3><p>Широкий ассортимент витаминных компонентов и смесей.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="amino" data-title="Аминокислоты"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M4 13c5-8 11 8 16 0"></path><path d="M4 7c5 8 11-8 16 0"></path><circle cx="7" cy="10" r="1.5"></circle><circle cx="17" cy="14" r="1.5"></circle></svg></div><h3>Аминокислоты</h3><p>Качественные аминокислоты для разных отраслей производства.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="herbal" data-title="Растительные экстракты"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M12 21V9"></path><path d="M12 14C6 14 4 9 4 5c5 0 8 3 8 9z"></path><path d="M12 12c5 0 8-3 8-8-5 0-8 3-8 8z"></path></svg></div><h3>Растительные экстракты</h3><p>Натуральные экстракты премиального качества под запрос.</p></div><span class="card-arrow">Запросить →</span></article>
+            <article class="product-card" data-cat="materials" data-title="Расходные материалы"><div><div class="product-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"></path><path d="M8 7V4h8v3"></path><path d="M4 12h16"></path></svg></div><h3>Расходные материалы</h3><p>Капсулы, ПВХ-плёнка, фольга, флаконы и упаковочные решения.</p></div><span class="card-arrow">Запросить →</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="services">
+        <div class="container">
+          <div class="block-head reveal">
+            <div class="block-title"><div class="section-kicker">Наши услуги</div><h2>Комплексные решения для вашего бизнеса</h2></div>
+            <p class="section-sub">Нажмите на карточку услуги — откроется детальное окно. Так сайт ощущается живым, а не статичным набором блоков.</p>
+          </div>
+          <div class="services-grid stagger">
+            <article class="service-card" data-modal-title="Закупки" data-modal-text="Мы подбираем фармацевтические субстанции и материалы под требования клиента: страна происхождения, документы, объём, сроки, цена и спецификация."><span class="num">01</span><svg viewBox="0 0 24 24"><path d="M6 7h15l-2 8H8L6 3H3"></path><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><h3>Закупки</h3><p>Поиск и закупка субстанций у проверенных производителей.</p></article>
+            <article class="service-card" data-modal-title="Логистика" data-modal-text="Организация международных перевозок авиа, море, авто и железнодорожными маршрутами с контролем этапов и сроков."><span class="num">02</span><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3z"></path><path d="M14 11h4l3 3v3h-7z"></path><circle cx="7" cy="19" r="2"></circle><circle cx="17" cy="19" r="2"></circle></svg><h3>Логистика</h3><p>Международные перевозки авиа, море, авто и ж/д.</p></article>
+            <article class="service-card" data-modal-title="Таможенное оформление" data-modal-text="Сопровождение поставки, подготовка документов, работа с требованиями и контроль корректности сопроводительного пакета."><span class="num">03</span><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg><h3>Таможенное оформление</h3><p>Полное сопровождение и подготовка документов.</p></article>
+            <article class="service-card" data-modal-title="Сертификация" data-modal-text="Поддержка в получении и проверке необходимых сертификатов, COA, GMP, ISO и технической документации."><span class="num">04</span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><h3>Сертификация</h3><p>Поддержка в получении необходимых сертификатов.</p></article>
+            <article class="service-card" data-modal-title="Консультации" data-modal-text="Помогаем оценить поставщиков, сравнить варианты, уточнить риски, документы, сроки и подобрать оптимальное решение."><span class="num">05</span><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg><h3>Консультации</h3><p>Экспертная поддержка на всех этапах сотрудничества.</p></article>
+            <article class="service-card" data-modal-title="Управление качеством" data-modal-text="Контроль качества на всех этапах: проверка происхождения, документации, партии, производителя и условий поставки."><span class="num">06</span><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-5"></path><circle cx="12" cy="12" r="9"></circle></svg><h3>Управление качеством</h3><p>Контроль качества на всех этапах поставки.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats-band" id="stats">
+        <div class="container stats">
+          <div class="stat"><b data-counter="1995">0</b><span>Год основания</span></div>
+          <div class="stat"><b data-counter="50" data-suffix="+">0</b><span>Стран поставок</span></div>
+          <div class="stat"><b data-counter="500" data-suffix="+">0</b><span>Довольных клиентов</span></div>
+          <div class="stat"><b data-counter="1000" data-suffix="+">0</b><span>Успешных поставок</span></div>
+          <div class="stat"><b>24/7</b><span>Поддержка клиентов</span></div>
+        </div>
+      </div>
+
+      <section class="block alt" id="logistics">
+        <div class="container logistics-grid">
+          <div class="reveal">
+            <div class="section-kicker">Логистика</div>
+            <h2>Логистика по всему миру</h2>
+            <p class="section-sub" style="margin-top:20px">Выстроенная логистика и партнёрская сеть позволяют доставлять продукцию в любую точку мира в кратчайшие сроки.</p>
+            <div class="route-list" style="margin-top:34px">
+              <div class="route-item"><div class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><div><h3>Авиаперевозки</h3><p>Быстрая доставка в любую точку мира.</p></div></div>
+              <div class="route-item"><div class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 15a7 7 0 0 0 14 0M8 7h8"/></svg></div><div><h3>Морские перевозки</h3><p>Оптимальная цена для крупных партий.</p></div></div>
+              <div class="route-item"><div class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><h3>Автомобильные перевозки</h3><p>Гибкие маршруты по Европе и СНГ.</p></div></div>
+              <div class="route-item"><div class="route-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="16" rx="2"/><path d="M9 22l3-4 3 4M4 12h16"/><circle cx="9" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7" r="1" fill="currentColor" stroke="none"/></svg></div><div><h3>Железнодорожные перевозки</h3><p>Надёжные поставки по ключевым направлениям.</p></div></div>
+            </div>
+          </div>
+          <div class="map-card reveal">
+            <div id="leafletMap"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="process">
+        <div class="container">
+          <div class="block-head reveal"><div class="block-title"><div class="section-kicker">Как мы работаем</div><h2>Пять понятных этапов сотрудничества</h2></div></div>
+          <div class="process stagger">
+            <div class="process-step"><b>01</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg></div><h3 data-i18n="proc1_h">Запрос</h3><p data-i18n="proc1_p">Вы оставляете заявку на интересующую продукцию.</p></div>
+            <div class="process-step"><b>02</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div><h3 data-i18n="proc2_h">Предложение</h3><p data-i18n="proc2_p">Мы подбираем лучшие предложения и условия.</p></div>
+            <div class="process-step"><b>03</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/><path d="M15 17l2 2 4-4"/></svg></div><h3 data-i18n="proc3_h">Договор</h3><p data-i18n="proc3_p">Согласовываем условия и заключаем договор.</p></div>
+            <div class="process-step"><b>04</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3 data-i18n="proc4_h">Поставка</h3><p data-i18n="proc4_p">Организуем поставку и сопровождаем заказ.</p></div>
+            <div class="process-step"><b>05</b><div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><h3 data-i18n="proc5_h">Поддержка</h3><p data-i18n="proc5_p">Мы всегда на связи и готовы помочь.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block alt" id="quality">
+        <div class="container">
+          <div class="block-head reveal">
+            <div class="block-title">
+              <div class="section-kicker">Качество</div>
+              <h2>Качество — наш приоритет</h2>
+            </div>
+            <p class="section-sub">Мы работаем в соответствии с международными стандартами качества и постоянно совершенствуем процессы, чтобы гарантировать надёжность и безопасность продукции.</p>
+          </div>
+          <div class="cert-cards-v2 stagger">
+            <div class="cert-card-v2">
+              <div class="cert-icon-v2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div class="cert-info-v2"><h3>GMP Certified</h3><p>Good Manufacturing Practice — международный стандарт производства фармацевтической продукции.</p></div>
+              <div class="cert-badge-v2">✓ Verified</div>
+            </div>
+            <div class="cert-card-v2">
+              <div class="cert-icon-v2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></div>
+              <div class="cert-info-v2"><h3>ISO 9001</h3><p>Система менеджмента качества, сертифицированная с 2003 года — гарантия стабильных процессов.</p></div>
+              <div class="cert-badge-v2">✓ Verified</div>
+            </div>
+            <div class="cert-card-v2">
+              <div class="cert-icon-v2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div class="cert-info-v2"><h3>FSSC 22000</h3><p>Стандарт безопасности пищевой продукции — распространяется на субстанции пищевого и кормового применения.</p></div>
+              <div class="cert-badge-v2">✓ Verified</div>
+            </div>
+            <div class="cert-card-v2">
+              <div class="cert-icon-v2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div class="cert-info-v2"><h3>HACCP</h3><p>Анализ опасных факторов и критических контрольных точек — управление рисками в цепочке поставок.</p></div>
+              <div class="cert-badge-v2">✓ Verified</div>
+            </div>
+          </div>
+          <div class="quality-metrics reveal">
+            <div class="qm-item">
+              <div class="qm-header"><span data-i18n="qm1_label">GMP — полное соответствие</span><span class="qm-val">100%</span></div>
+              <div class="qm-bar"><div class="qm-fill" style="width:100%" data-width="100"></div></div>
+            </div>
+            <div class="qm-item">
+              <div class="qm-header"><span data-i18n="qm2_label">ISO 9001 — сертифицировано с 2003</span><span class="qm-val">98%</span></div>
+              <div class="qm-bar"><div class="qm-fill" style="width:98%" data-width="98"></div></div>
+            </div>
+            <div class="qm-item">
+              <div class="qm-header"><span data-i18n="qm3_label">FSSC 22000 — пищевые стандарты</span><span class="qm-val">96%</span></div>
+              <div class="qm-bar"><div class="qm-fill" style="width:96%" data-width="96"></div></div>
+            </div>
+            <div class="qm-item">
+              <div class="qm-header"><span data-i18n="qm4_label">HACCP — управление рисками</span><span class="qm-val">100%</span></div>
+              <div class="qm-bar"><div class="qm-fill" style="width:100%" data-width="100"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="partners">
+        <div class="container">
+          <div class="block-head reveal">
+            <div class="block-title">
+              <div class="section-kicker">Партнёры</div>
+              <h2>Поставщики и производители по всему миру</h2>
+            </div>
+            <p class="section-sub">Мы сотрудничаем с ведущими производителями фармацевтических субстанций из 5 стран, проверенными по GMP и международным стандартам качества.</p>
+          </div>
+          <div class="partners-list stagger">
+            <div class="partner-h">
+              <div class="partner-h-flag">🇩🇪</div>
+              <div class="partner-h-info">
+                <div class="partner-h-country">Германия</div>
+                <div class="partner-h-spec">API, витаминные смеси, вспомогательные вещества</div>
+              </div>
+              <div class="partner-h-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Certified Supplier</div>
+            </div>
+            <div class="partner-h">
+              <div class="partner-h-flag">🇮🇳</div>
+              <div class="partner-h-info">
+                <div class="partner-h-country">Индия</div>
+                <div class="partner-h-spec">Генерические API, аминокислоты, растительные экстракты</div>
+              </div>
+              <div class="partner-h-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Certified Supplier</div>
+            </div>
+            <div class="partner-h">
+              <div class="partner-h-flag">🇨🇳</div>
+              <div class="partner-h-info">
+                <div class="partner-h-country">Китай</div>
+                <div class="partner-h-spec">Витамины, аминокислоты, расходные материалы</div>
+              </div>
+              <div class="partner-h-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Certified Supplier</div>
+            </div>
+            <div class="partner-h">
+              <div class="partner-h-flag">🇵🇱</div>
+              <div class="partner-h-info">
+                <div class="partner-h-country">Польша</div>
+                <div class="partner-h-spec">Ветеринарные субстанции, упаковочные решения</div>
+              </div>
+              <div class="partner-h-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Certified Supplier</div>
+            </div>
+            <div class="partner-h">
+              <div class="partner-h-flag">🇹🇷</div>
+              <div class="partner-h-info">
+                <div class="partner-h-country">Турция</div>
+                <div class="partner-h-spec">Растительные экстракты, косметические субстанции</div>
+              </div>
+              <div class="partner-h-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Certified Supplier</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-block" id="contacts">
+        <div class="container contact-grid">
+          <div class="reveal">
+            <div class="section-kicker">Готовы к сотрудничеству?</div>
+            <h2>Свяжитесь с нами удобным способом</h2>
+            <p class="section-sub" style="margin-top:20px">Оставьте заявку, и менеджер подготовит предложение по интересующей продукции, срокам, документам и логистике.</p>
+            <div class="contact-points">
+              <div class="contact-point"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 014.72 17 19.8 19.8 0 011.63 8.43 2 2 0 013.62 6h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 13.5a16 16 0 006.58 6.58l1.06-1.06a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span><span>+38-073-755-00-95</span></div>
+              <div class="contact-point"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M2 7h5M2 12h5M2 17h5"/><path d="M11 8h8M11 12h6M11 16h7"/></svg></span><span>+38 (057) 758-60-59 <span data-i18n="fax_label">(факс)</span></span></div>
+              <div class="contact-point"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 6 10-6"/></svg></span><span>info@agroup95.com</span></div>
+              <div class="contact-point"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span data-i18n="contact_address">Україна, Харків, Франківська, 14, 61001</span></div>
+              <div class="contact-point"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span data-i18n="contact_hours">Пн.–Пт. 8:30–18:00</span></div>
+            </div>
+          </div>
+          <form class="form reveal" id="requestForm">
+            <div class="form-row">
+              <div class="field-group"><label class="field-label" for="fName">Ваше имя</label><input id="fName" class="field" required placeholder="Иван Иванов"></div>
+              <div class="field-group"><label class="field-label" for="fContact">Контакты</label><input id="fContact" class="field" required placeholder="Телефон / мессенджер"></div>
+            </div>
+            <div class="field-group"><label class="field-label" for="fEmail">Email</label><input id="fEmail" class="field" required type="email" placeholder="example@company.com"></div>
+            <div class="field-group"><label class="field-label" for="fProduct">Интересующая продукция</label><input id="fProduct" class="field" placeholder="Название субстанции или категория"></div>
+            <div class="field-group"><label class="field-label" for="fMessage">Сообщение</label><textarea id="fMessage" class="field" placeholder="Объём, страна, сроки, документы"></textarea></div>
+            <button type="submit" class="btn" data-i18n="form_submit">Отправить запрос</button>
+            <p class="form-note">Демо-форма: сейчас она показывает уведомление. Для реального сайта нужно подключить отправку на почту, CRM или Telegram.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div><a class="brand" href="#home" aria-label="Альянс Група 95">
+              <svg class="brand-logo" viewBox="0 0 200 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Альянс Група 95">
+                <path class="wv" d="M0,4 Q11,0 22,5 Q33,10 44,5 L44,12 Q33,17 22,12 Q11,7 0,11 Z"/>
+                <path class="wv" d="M0,17 Q11,13 22,18 Q33,23 44,18 L44,25 Q33,30 22,25 Q11,20 0,24 Z"/>
+                <path class="wv" d="M0,30 Q11,26 22,31 Q33,36 44,31 L44,38 Q33,43 22,38 Q11,33 0,37 Z"/>
+                <text class="lt" x="54" y="22" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="900" letter-spacing="-0.5">АЛЬЯНС</text>
+                <text class="ls" x="54" y="37" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">ГРУПА 95</text>
+              </svg>
+            </a><p data-i18n="footer_tagline">Ваш надёжный партнёр в поставках фармацевтических субстанций по всему миру.</p></div>
+          <div><h4>Меню</h4><p><a href="#about">О компании</a><br><a href="#products">Продукция</a><br><a href="#services">Услуги</a><br><a href="#logistics">Логистика</a><br><a href="#quality">Качество</a><br><a href="#contacts">Контакты</a></p></div>
+          <div><h4 data-i18n="footer_contacts_h">Контакты</h4><p>+38-073-755-00-95<br>+38 (057) 758-60-59<br>info@agroup95.com<br>Україна, Харків, Франківська, 14<br>Пн.–Пт. 8:30–18:00</p></div>
+        </div>
+        <div class="footer-bottom"><span data-i18n="copyright">© 1995–2026 Альянс Група 95. Все права защищены.</span><span>Политика конфиденциальности ↑</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top"><h3 id="modalTitle">Услуга</h3><button class="close" id="modalClose">×</button></div>
+      <p id="modalText"></p>
+      <a class="btn" href="#contacts" id="modalCta">Оставить запрос →</a>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const topbar = document.getElementById('topbar');
+    const navLinks = [...document.querySelectorAll('.nav-link')];
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileClose = document.getElementById('mobileClose');
+
+    window.addEventListener('scroll', () => {
+      topbar.classList.toggle('scrolled', window.scrollY > 40);
+      updateActiveNav();
+    });
+
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({top:y, behavior:'smooth'});
+      mobileMenu.classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-scroll]').forEach(btn => {
+      btn.addEventListener('click', () => scrollToId(btn.dataset.scroll));
+    });
+    mobileToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+    function updateActiveNav(){
+      let current = 'home';
+      ['home','about','products','services','logistics','quality','contacts'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el && el.getBoundingClientRect().top < 160) current = id;
+      });
+      navLinks.forEach(link => link.classList.toggle('active', link.dataset.scroll === current));
+    }
+
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          if(entry.target.id === 'stats') animateCounters();
+        }
+      });
+    }, {threshold:.16});
+
+    document.querySelectorAll('.reveal,.stagger,#stats').forEach(el => revealObserver.observe(el));
+
+    let countersDone = false;
+    function animateCounters(){
+      if(countersDone) return;
+      countersDone = true;
+      document.querySelectorAll('[data-counter]').forEach(el => {
+        const target = Number(el.dataset.counter);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1300;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start)/duration, 1);
+          const eased = 1 - Math.pow(1-p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    const tabButtons = [...document.querySelectorAll('.tab-btn')];
+    const productCards = [...document.querySelectorAll('.product-card')];
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        productCards.forEach((card, i) => {
+          const show = filter === 'all' || card.dataset.cat === filter;
+          card.style.transitionDelay = `${i * 35}ms`;
+          card.style.opacity = show ? '1' : '0';
+          card.style.transform = show ? 'translateY(0)' : 'translateY(14px) scale(.96)';
+          setTimeout(()=>{ card.style.display = show ? 'flex' : 'none'; }, show ? 0 : 260);
+        });
+      });
+    });
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.modalTitle;
+        modalText.textContent = card.dataset.modalText;
+        modal.classList.add('open');
+      });
+    });
+    function closeModal(){ modal.classList.remove('open'); }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+    document.getElementById('modalCta').addEventListener('click', closeModal);
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const input = document.getElementById('fProduct');
+        if(input) input.value = card.dataset.title;
+        scrollToId('contacts');
+      });
+    });
+
+    document.getElementById('requestForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.currentTarget.querySelector('button');
+      const old = btn.textContent;
+      btn.textContent = 'Заявка подготовлена ✓';
+      btn.style.background = '#19a55a';
+      setTimeout(()=>{ btn.textContent = old; btn.style.background = ''; }, 2400);
+    });
+
+    const panel = document.getElementById('tiltPanel');
+    if(panel){
+      panel.addEventListener('mousemove', e => {
+        const r = panel.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        panel.style.transform = `translateY(-8px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`;
+      });
+      panel.addEventListener('mouseleave', () => { panel.style.transform = ''; });
+    }
+
+    // ─── i18n ───
+    window.T = {
+      ru:{
+        pageTitle:'Альянс Група 95 — фармацевтические субстанции и мировая логистика',
+        nav_home:'Главная',nav_about:'О компании',nav_products:'Продукция',nav_services:'Услуги',
+        nav_logistics:'Логистика',nav_quality:'Качество',nav_contacts:'Контакты',
+        eyebrow:'АЛЬЯНС ГРУПА 95',
+        hero_h1:'Ваш надёжный партнёр в поставках <span>фармацевтических субстанций</span> по всему миру',
+        hero_sub:'Мы соединяем производителей, клиентов и логистику в единую систему: поиск фарм-сырья, проверка качества, закупка, документы и доставка до вашего производства.',
+        hero_cta1:'Связаться с нами →',hero_cta2:'Подробнее о компании',
+        about_h2:'Альянс Група 95 — международная сеть и экспертиза в фармацевтической отрасли.',
+        footer_tagline:'Ваш надёжный партнёр в поставках фармацевтических субстанций по всему миру.',
+        footer_contacts_h:'Контакты',copyright:'© 1995–2026 Альянс Група 95. Все права защищены.',
+        fax_label:'(факс)',contact_address:'Україна, Харків, Франківська, 14, 61001',contact_hours:'Пн.–Пт. 8:30–18:00',
+        proc1_h:'Запрос',proc1_p:'Вы оставляете заявку на интересующую продукцию.',
+        proc2_h:'Предложение',proc2_p:'Мы подбираем лучшие предложения и условия.',
+        proc3_h:'Договор',proc3_p:'Согласовываем условия и заключаем договор.',
+        proc4_h:'Поставка',proc4_p:'Организуем поставку и сопровождаем заказ.',
+        proc5_h:'Поддержка',proc5_p:'Мы всегда на связи и готовы помочь.',
+        qm1_label:'GMP — полное соответствие',qm2_label:'ISO 9001 — сертифицировано с 2003',
+        qm3_label:'FSSC 22000 — пищевые стандарты',qm4_label:'HACCP — управление рисками',
+        sel:{
+          '#about .section-kicker':'О компании','#products .section-kicker':'Продукция',
+          '#services .section-kicker':'Наши услуги','#logistics .section-kicker':'Логистика',
+          '#quality .section-kicker':'Качество','#partners .section-kicker':'Партнёры',
+          '#about .about-copy p:first-of-type':'Мы помогаем фармацевтическим, ветеринарным, косметическим и пищевым производствам находить качественные субстанции, расходные материалы и решения для поставок.',
+          '#about .about-copy p:last-of-type':'Новый формат сайта делает акцент на доверии: опыт, документы, логистика, партнёры, быстрый запрос и понятный путь клиента от потребности до поставки.',
+          '.stat:nth-child(1) span':'Год основания','.stat:nth-child(2) span':'Стран поставок',
+          '.stat:nth-child(3) span':'Довольных клиентов','.stat:nth-child(4) span':'Успешных поставок',
+          '.stat:nth-child(5) span':'Поддержка клиентов',
+          '#logistics h2':'Логистика по всему миру',
+          '#logistics .section-sub':'Выстроенная логистика и партнёрская сеть позволяют доставлять продукцию в любую точку мира в кратчайшие сроки.',
+          '.route-item:nth-child(1) h3':'Авиаперевозки','.route-item:nth-child(1) p':'Быстрая доставка в любую точку мира.',
+          '.route-item:nth-child(2) h3':'Морские перевозки','.route-item:nth-child(2) p':'Оптимальная цена для крупных партий.',
+          '.route-item:nth-child(3) h3':'Автомобильные перевозки','.route-item:nth-child(3) p':'Гибкие маршруты по Европе и СНГ.',
+          '.route-item:nth-child(4) h3':'Железнодорожные перевозки','.route-item:nth-child(4) p':'Надёжные поставки по ключевым направлениям.',
+          '#process h2':'Пять понятных этапов сотрудничества',
+          '#quality h2':'Качество — наш приоритет',
+          '#quality .section-sub':'Мы работаем в соответствии с международными стандартами качества и постоянно совершенствуем процессы, чтобы гарантировать надёжность и безопасность продукции.',
+          '#partners h2':'Поставщики и производители по всему миру',
+          '#partners .section-sub':'В реальной версии здесь можно разместить логотипы, страны, сертификаты и направления поставок.',
+          '#contacts h2':'Свяжитесь с нами удобным способом',
+          '#contacts .section-sub':'Оставьте заявку, и менеджер подготовит предложение по интересующей продукции, срокам, документам и логистике.',
+          '#contacts .section-kicker':'Готовы к сотрудничеству?',
+          '.footer-grid > div:nth-child(2) h4':'Меню',
+        }
+      },
+      ua:{
+        pageTitle:'Альянс Група 95 — фармацевтичні субстанції та світова логістика',
+        nav_home:'Головна',nav_about:'Про компанію',nav_products:'Продукція',nav_services:'Послуги',
+        nav_logistics:'Логістика',nav_quality:'Якість',nav_contacts:'Контакти',
+        eyebrow:'АЛЬЯНС ГРУПА 95',
+        hero_h1:'Ваш надійний партнер у постачанні <span>фармацевтичних субстанцій</span> по всьому світу',
+        hero_sub:'Ми поєднуємо виробників, клієнтів та логістику в єдину систему: пошук фарм-сировини, контроль якості, закупівля, документи та доставка до вашого виробництва.',
+        hero_cta1:'Зв\'язатися з нами →',hero_cta2:'Детальніше про компанію',
+        about_h2:'Альянс Група 95 — міжнародна мережа та досвід у фармацевтичній галузі.',
+        footer_tagline:'Ваш надійний партнер у постачанні фармацевтичних субстанцій по всьому світу.',
+        footer_contacts_h:'Контакти',copyright:'© 1995–2026 Альянс Група 95. Усі права захищено.',
+        fax_label:'(факс)',contact_address:'Україна, Харків, Франківська, 14, 61001',contact_hours:'Пн.–Пт. 8:30–18:00',
+        proc1_h:'Запит',proc1_p:'Ви залишаєте заявку на продукцію, що вас цікавить.',
+        proc2_h:'Пропозиція',proc2_p:'Ми підбираємо найкращі пропозиції та умови.',
+        proc3_h:'Договір',proc3_p:'Погоджуємо умови та укладаємо договір.',
+        proc4_h:'Постачання',proc4_p:'Організовуємо постачання та супроводжуємо замовлення.',
+        proc5_h:'Підтримка',proc5_p:'Ми завжди на зв\'язку та готові допомогти.',
+        qm1_label:'GMP — повна відповідність',qm2_label:'ISO 9001 — сертифіковано з 2003',
+        qm3_label:'FSSC 22000 — харчові стандарти',qm4_label:'HACCP — управління ризиками',
+        sel:{
+          '#about .section-kicker':'Про компанію','#products .section-kicker':'Продукція',
+          '#services .section-kicker':'Наші послуги','#logistics .section-kicker':'Логістика',
+          '#quality .section-kicker':'Якість','#partners .section-kicker':'Партнери',
+          '#about .about-copy p:first-of-type':'Ми допомагаємо фармацевтичним, ветеринарним, косметичним та харчовим виробництвам знаходити якісні субстанції, витратні матеріали та рішення для постачань.',
+          '#about .about-copy p:last-of-type':'Новий формат сайту акцентує увагу на довірі: досвід, документи, логістика, партнери, швидкий запит та зрозумілий шлях клієнта від потреби до постачання.',
+          '.stat:nth-child(1) span':'Рік заснування','.stat:nth-child(2) span':'Країн постачань',
+          '.stat:nth-child(3) span':'Задоволених клієнтів','.stat:nth-child(4) span':'Успішних постачань',
+          '.stat:nth-child(5) span':'Підтримка клієнтів',
+          '#logistics h2':'Логістика по всьому світу',
+          '#logistics .section-sub':'Налагоджена логістика та партнерська мережа дозволяють доставляти продукцію в будь-яку точку світу в найкоротші терміни.',
+          '.route-item:nth-child(1) h3':'Авіаперевезення','.route-item:nth-child(1) p':'Швидка доставка в будь-яку точку світу.',
+          '.route-item:nth-child(2) h3':'Морські перевезення','.route-item:nth-child(2) p':'Оптимальна ціна для великих партій.',
+          '.route-item:nth-child(3) h3':'Автомобільні перевезення','.route-item:nth-child(3) p':'Гнучкі маршрути по Європі та СНД.',
+          '.route-item:nth-child(4) h3':'Залізничні перевезення','.route-item:nth-child(4) p':'Надійні постачання за ключовими напрямками.',
+          '#process h2':'П\'ять зрозумілих етапів співпраці',
+          '#quality h2':'Якість — наш пріоритет',
+          '#quality .section-sub':'Ми працюємо відповідно до міжнародних стандартів якості та постійно вдосконалюємо процеси, щоб гарантувати надійність та безпечність продукції.',
+          '#partners h2':'Постачальники та виробники по всьому світу',
+          '#partners .section-sub':'У реальній версії тут можна розмістити логотипи, країни, сертифікати та напрямки постачань.',
+          '#contacts h2':'Зв\'яжіться з нами зручним способом',
+          '#contacts .section-sub':'Залиште заявку, і менеджер підготує пропозицію щодо продукції, термінів, документів та логістики.',
+          '#contacts .section-kicker':'Готові до співпраці?',
+          '.footer-grid > div:nth-child(2) h4':'Меню',
+        }
+      },
+      en:{
+        pageTitle:'Alliance Group 95 — Pharmaceutical Substances & Global Logistics',
+        nav_home:'Home',nav_about:'About',nav_products:'Products',nav_services:'Services',
+        nav_logistics:'Logistics',nav_quality:'Quality',nav_contacts:'Contact',
+        eyebrow:'ALLIANCE GROUP 95',
+        hero_h1:'Your reliable partner in <span>pharmaceutical substance</span> supply worldwide',
+        hero_sub:'We connect manufacturers, clients, and logistics into one system: sourcing raw pharma materials, quality control, procurement, documentation, and delivery to your facility.',
+        hero_cta1:'Contact us →',hero_cta2:'Learn more about us',
+        about_h2:'Alliance Group 95 — an international network and expertise in the pharmaceutical industry.',
+        footer_tagline:'Your reliable partner in pharmaceutical substance supply worldwide.',
+        footer_contacts_h:'Contacts',copyright:'© 1995–2026 Alliance Group 95. All rights reserved.',
+        fax_label:'(fax)',contact_address:'Ukraine, Kharkiv, Frankivska St., 14, 61001',contact_hours:'Mon.–Fri. 8:30 AM – 6:00 PM',
+        proc1_h:'Request',proc1_p:'You submit an inquiry for the product you need.',
+        proc2_h:'Proposal',proc2_p:'We select the best offers and terms for you.',
+        proc3_h:'Contract',proc3_p:'We agree on terms and sign the contract.',
+        proc4_h:'Delivery',proc4_p:'We arrange delivery and accompany the order.',
+        proc5_h:'Support',proc5_p:'We are always in touch and ready to help.',
+        qm1_label:'GMP — 100% compliant',qm2_label:'ISO 9001 — Certified since 2003',
+        qm3_label:'FSSC 22000 — Food grade standards',qm4_label:'HACCP — Risk management',
+        sel:{
+          '#about .section-kicker':'About Us','#products .section-kicker':'Products',
+          '#services .section-kicker':'Our Services','#logistics .section-kicker':'Logistics',
+          '#quality .section-kicker':'Quality','#partners .section-kicker':'Partners',
+          '#about .about-copy p:first-of-type':'We help pharmaceutical, veterinary, cosmetic, and food manufacturers find quality substances, consumables, and supply solutions.',
+          '#about .about-copy p:last-of-type':'Our site focuses on trust: expertise, documentation, logistics, partners, quick requests, and a clear journey from need to delivery.',
+          '.stat:nth-child(1) span':'Founded','.stat:nth-child(2) span':'Countries served',
+          '.stat:nth-child(3) span':'Satisfied clients','.stat:nth-child(4) span':'Successful deliveries',
+          '.stat:nth-child(5) span':'Client support',
+          '#logistics h2':'Logistics Worldwide',
+          '#logistics .section-sub':'Our established logistics network delivers products anywhere in the world within the shortest timeframes.',
+          '.route-item:nth-child(1) h3':'Air Freight','.route-item:nth-child(1) p':'Fast delivery to any point in the world.',
+          '.route-item:nth-child(2) h3':'Sea Freight','.route-item:nth-child(2) p':'Best price for large cargo volumes.',
+          '.route-item:nth-child(3) h3':'Road Transport','.route-item:nth-child(3) p':'Flexible routes across Europe and CIS.',
+          '.route-item:nth-child(4) h3':'Rail Transport','.route-item:nth-child(4) p':'Reliable supplies on key routes.',
+          '#process h2':'Five Clear Steps of Cooperation',
+          '#quality h2':'Quality is Our Priority',
+          '#quality .section-sub':'We comply with international quality standards and continuously improve processes to ensure product reliability and safety.',
+          '#partners h2':'Suppliers and Manufacturers Worldwide',
+          '#partners .section-sub':'In the live version, you can place partner logos, countries, certificates, and supply routes here.',
+          '#contacts h2':'Contact Us in Any Convenient Way',
+          '#contacts .section-sub':'Submit a request and a manager will prepare an offer for the product, timeline, documentation, and logistics.',
+          '#contacts .section-kicker':'Ready to cooperate?',
+          '.footer-grid > div:nth-child(2) h4':'Menu',
+        }
+      }
+    };
+
+    function applyLang(lang) {
+      const t = T[lang];
+      document.title = t.pageTitle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if(t[k] !== undefined) el.textContent = t[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.dataset.i18nHtml;
+        if(t[k] !== undefined) el.innerHTML = t[k];
+      });
+      if(t.sel) {
+        Object.entries(t.sel).forEach(([sel, val]) => {
+          try { document.querySelectorAll(sel).forEach(el => { el.textContent = val; }); } catch(e) {}
+        });
+      }
+    }
+
+    const langBtn = document.getElementById('langBtn');
+    const langOrder = ['ru','ua','en'];
+    const langLabels = {ru:'RU ▾',ua:'UA ▾',en:'EN ▾'};
+    // Extend T with extra keys
+    T.ru.hero_cta1_short='Связаться с нами'; T.ru.form_submit='Отправить запрос';
+    T.ua.hero_cta1_short='Зв\'язатися'; T.ua.form_submit='Надіслати запит';
+    T.en.hero_cta1_short='Contact us'; T.en.form_submit='Send request';
+    let currentLang = 'ru';
+    langBtn.addEventListener('click', () => {
+      currentLang = langOrder[(langOrder.indexOf(currentLang)+1) % langOrder.length];
+      langBtn.textContent = langLabels[currentLang];
+      applyLang(currentLang);
+    });
+    applyLang('ru');
+
+    const canvas = document.getElementById('moleculeCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas(){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = canvas.offsetWidth * dpr;
+      canvas.height = canvas.offsetHeight * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      initParticles();
+    }
+    function initParticles(){
+      const count = window.innerWidth < 800 ? 44 : 88;
+      particles = Array.from({length:count}, () => ({
+        x: Math.random()*canvas.offsetWidth,
+        y: Math.random()*canvas.offsetHeight,
+        vx: (Math.random()-.5)*.35,
+        vy: (Math.random()-.5)*.35,
+        r: Math.random()*2.2 + .8,
+        red: Math.random()>.68
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,canvas.offsetWidth,canvas.offsetHeight);
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>canvas.offsetWidth) p.vx *= -1;
+        if(p.y<0||p.y>canvas.offsetHeight) p.vy *= -1;
+        for(let j=i+1;j<particles.length;j++){
+          const q = particles[j];
+          const dx=p.x-q.x, dy=p.y-q.y, dist=Math.hypot(dx,dy);
+          if(dist < 130){
+            ctx.globalAlpha = (1 - dist/130) * .28;
+            ctx.strokeStyle = p.red || q.red ? '#e2262b' : '#ffffff';
+            ctx.lineWidth = .8;
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = p.red ? .9 : .62;
+        ctx.fillStyle = p.red ? '#e2262b' : '#ffffff';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas(); draw();
+
+    // ─── 3D Globe (globe.gl) ───
+    (function(){
+      const container = document.getElementById('globeViz');
+      if(!container || typeof Globe === 'undefined') return;
+      const globe = Globe()
+        .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+        .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+        .backgroundImageUrl('https://unpkg.com/three-globe/example/img/night-sky.png')
+        .arcsData([
+          {startLat:19.1,startLng:72.9,endLat:50.0,endLng:36.2},
+          {startLat:31.2,startLng:121.5,endLat:50.0,endLng:36.2},
+          {startLat:50.1,startLng:8.7,endLat:50.0,endLng:36.2},
+          {startLat:41.0,startLng:28.9,endLat:50.0,endLng:36.2},
+        ])
+        .arcColor(()=>'#e2262b')
+        .arcStroke(0.5)
+        .arcDashLength(0.4)
+        .arcDashGap(0.2)
+        .arcDashAnimateTime(1800)
+        .pointsData([
+          {lat:50.0,lng:36.2,size:0.6,color:'#e2262b'},
+          {lat:19.1,lng:72.9,size:0.3,color:'#ff8888'},
+          {lat:31.2,lng:121.5,size:0.3,color:'#ff8888'},
+          {lat:50.1,lng:8.7,size:0.3,color:'#ff8888'},
+          {lat:41.0,lng:28.9,size:0.3,color:'#ff8888'},
+        ])
+        .pointAltitude(0.02)
+        .pointColor(d=>d.color)
+        .pointRadius(d=>d.size)
+        (container);
+      globe.controls().autoRotate = true;
+      globe.controls().autoRotateSpeed = 0.4;
+      globe.controls().enableZoom = false;
+      globe.pointOfView({lat:45,lng:25,altitude:2.2});
+      window.addEventListener('resize',()=>globe.width(container.offsetWidth));
+    })();
+
+    // ─── World Map (Leaflet) ───
+    (function(){
+      if(typeof L==='undefined') return;
+      const mapEl=document.getElementById('leafletMap');
+      if(!mapEl) return;
+      const map=L.map('leafletMap',{
+        center:[48,40],zoom:2,
+        zoomControl:false,scrollWheelZoom:false,
+        dragging:false,doubleClickZoom:false,attributionControl:false
+      });
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{
+        subdomains:'abcd',maxZoom:20
+      }).addTo(map);
+      const KHARKIV=[50.0,36.2];
+      const cities=[[19.1,72.9],[31.2,121.5],[50.1,8.7],[41.0,28.9],[52.2,21.0]];
+      cities.forEach(([lat,lng])=>{
+        const midLat=(lat+KHARKIV[0])/2+8;
+        const midLng=(lng+KHARKIV[1])/2;
+        const pts=[];
+        for(let i=0;i<=20;i++){
+          const t=i/20;
+          pts.push([
+            (1-t)*(1-t)*lat+2*(1-t)*t*midLat+t*t*KHARKIV[0],
+            (1-t)*(1-t)*lng+2*(1-t)*t*midLng+t*t*KHARKIV[1]
+          ]);
+        }
+        L.polyline(pts,{color:'#e2262b',weight:1.8,opacity:0.55,dashArray:'6 7'}).addTo(map);
+        L.circleMarker([lat,lng],{radius:5,fillColor:'#e2262b',color:'#fff',weight:1.5,fillOpacity:0.85}).addTo(map);
+      });
+      const pulseIcon=L.divIcon({
+        className:'',
+        html:'<div class="lf-pulse-outer"><div class="lf-pulse-inner"></div></div>',
+        iconSize:[22,22],iconAnchor:[11,11]
+      });
+      L.marker(KHARKIV,{icon:pulseIcon}).addTo(map);
+    })();
+
+    // ─── Quality metrics animation ───
+    const qmObs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('.qm-fill').forEach(b=>b.classList.add('animated')); qmObs.unobserve(e.target); } });
+    },{threshold:0.3});
+    const qmEl=document.querySelector('.quality-metrics');
+    if(qmEl) qmObs.observe(qmEl);
+
+    updateActiveNav();
+  </script>
+</body>
+</html>
